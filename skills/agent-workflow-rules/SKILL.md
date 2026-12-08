@@ -1,6 +1,6 @@
 ---
 name: agent-workflow-rules
-description: Apply generalized agent engineering workflow rules across repositories and environments. Use when planning, implementing, testing, reviewing, committing, opening pull requests, deploying, migrating environments, managing dependencies, selecting tools, or operating containers. Enforces scope discipline, PR-first delivery, preservation of user state, reversible iteration, evidence-based validation, and explicit approval for destructive or irreversible actions.
+description: Apply generalized agent engineering workflow rules across repositories and environments. Use when planning, implementing, testing, reviewing, committing, opening pull requests, deploying, migrating environments, managing dependencies, organizing host files and project directories, selecting tools, or operating containers. Enforces scope discipline, PR-first delivery, preservation of user state, reversible iteration, evidence-based validation, and explicit approval for destructive or irreversible actions.
 ---
 
 # Agent Workflow Rules
@@ -47,6 +47,17 @@ For repositories with a remote collaboration workflow:
 3. Avoid global installation when an isolated project environment is available.
 4. Before replacing or migrating an environment, inventory and preserve its data, configuration, secrets references, and required state.
 5. Start replacement environments alongside existing ones when practical, verify them, and switch only with authorization.
+
+## Filesystem organization
+
+1. Before creating a durable file or directory, locate its owning project, application, or service and check its existing layout. Use the repository, platform, or package manager conventions where they apply. Reuse the established root and purpose-specific directories.
+2. Prefer one canonical root per project or application. Keep related files together under the closest meaningful parent, with only enough nesting to distinguish real purposes. Use clear names that identify the owner or contents in a file browser. Reserve task nicknames and dates for experiments or dated artifacts where they convey useful context.
+3. Keep source, configuration, deliverables, and generated or temporary files in their conventional locations. Create folders as needed. Keep durable artifacts out of scratch locations and avoid scattering project-owned files across drive roots, downloads, and agent workspaces.
+4. Use explicit external paths when required by the platform, a shared dependency, a separate service, or storage constraints. Record the location and purpose in the project's existing documentation or configuration so the canonical root remains a reliable starting point. Use the storage-awareness skill for capacity and cleanup decisions.
+5. For side-by-side installations, keep the stable product name at the root and put each release, build, or fork in a clearly named direct child. Keep version-owned files with that version and preserve working versions for rollback when updating.
+6. Before reorganizing an existing layout, identify the active paths and their consumers, including launchers, configs, scheduled tasks, services, and mounts where applicable. Similar names across drives only establish candidates for inspection. For a scoped migration, preserve rollback, update dependent references, and verify the actual launch or workflow from the new location.
+
+For inference engines, use a plain engine root such as `Lambda CPU`, `Basalt`, or `NINfer`. Under `NINfer`, a release such as `v1.2.0` and a fork build such as `inkling2-mini-fork-a1b2c3d` are sibling folders. Keep each build's binaries, version-specific configuration, and any launchers or router settings that belong to that build inside its folder. Shared models or an independently managed router can stay in their established locations with explicit references. An existing folder named `inkling` needs inspection to determine whether it contains a build, models, or KV cache. For Strata directories on two drives, identify the active installation and the other directory's role before choosing a canonical root.
 
 ## Fast, reversible iteration
 
